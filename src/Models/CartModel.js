@@ -13,4 +13,4 @@ const CartSchema = new Schema({
         }
     ]
 })
-export const Cart = model("cart" , CartSchema)
+export const cartModel = model("cart" , CartSchema)

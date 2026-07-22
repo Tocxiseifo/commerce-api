@@ -3,8 +3,9 @@ import cors from 'cors'
 import mongoose from 'mongoose'
 import dotenv from 'dotenv';
 import 'dotenv/config';
-import {authRoutes} from './src/routes/authRoutes'
-import { productRoutes } from './src/routes/productRoutes';
+import {authRoutes} from './src/routes/authRoutes.js'
+import { productRoutes } from './src/routes/productRoutes.js';
+import { cartRoutes } from './src/routes/cartRoutes.js';
 dotenv.config()
 const app = express()
 app.use(express.json())
@@ -19,6 +20,7 @@ mongoose.connect(process.env.MONGODB_URL)
 //=================Routes=======================
 app.use('api/auth' , authRoutes)
 app.use('api/product' , productRoutes)
+app.use('api/cart' , cartRoutes)
 
 //=================Server=======================
 const PORT = 3000;
