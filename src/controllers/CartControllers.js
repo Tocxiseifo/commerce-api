@@ -4,7 +4,7 @@ export const addToCart = async (req , res) => {
     try {
         const user = req.user._id
         const {product , quantity} = req.body
-        if (!product || !quantity) {
+        if (!product || !quantity ) {
             return res.status(400).json({msg:"please complete the fields"})
         }
         let userCart = await cartModel.findOne({user}).populate('items.product')
@@ -22,20 +22,20 @@ export const addToCart = async (req , res) => {
             }else {
                 userCart.items[itemIndex].quantity += 1;
             }
-            if (userCart.items[itemIndex].quantity > 1) {
-                userCart.items[itemIndex].quantity += 1;
-            }
+        } else {
+            userCart.items.push({
+                product,
+                quantity: Number(quantity) || 1
+            });
         }
-        await userCart.save()
-        const populatedCart = await userCart.populate('items.product')
-        return res.status(200).json({msg:"item add to cart successfully" , item:populatedCart})
-
+        await userCart.save();
+        const populatedCart = await userCart.populate("items.product");
+        return res.status(200).json({msg:"item add to cart successfully",item: populatedCart});
     } catch (error) {
         console.error("Error:", error);
         res.status(500).json({ message: error.message });
     }
 }
-
 export const getCart = async (req , res) => {
     try {
         const user = req.user._id

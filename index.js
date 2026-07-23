@@ -18,12 +18,15 @@ mongoose.connect(process.env.MONGODB_URL)
 .catch(err => console.log("❌ MongoDB Connection Error:", err));
 
 //=================Routes=======================
-app.use('api/auth' , authRoutes)
-app.use('api/product' , productRoutes)
-app.use('api/cart' , cartRoutes)
-
+app.use('/api/auth' , authRoutes)
+app.use('/api/product' , productRoutes)
+app.use('/api/cart' , cartRoutes)
+app.get("/", (req, res) => {
+    console.log("Root route hit");
+    res.send("Hello");
+});
 //=================Server=======================
-const PORT = 3000;
+const PORT = 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

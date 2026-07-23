@@ -12,10 +12,10 @@ export const register = async (req , res) =>{
         if (userEmail) {
             return res.status(409).json({msg:"this email used"})
         }
-        const accessToken = jwt.sign({id:findEmail._id , role:findEmail.role}, process.env.JWT_SECRET , {expiresIn:'30d'})
         const hashPassword = await hash(password , 10)
         const newUser = await userModel.create({name , email , password:hashPassword}) 
-        res.status(201).json({msg:"user made successfully" , user:{_id , name , email} , accessToken})
+        const accessToken = jwt.sign({id:newUser._id , role:newUser.role}, process.env.JWT_SECRET , {expiresIn:'30d'})
+        res.status(201).json({msg:"user made successfully" , user:{id:newUser._id , name:newUser.name , email:newUser.email} , accessToken})
     } catch (error) {
         console.error("Error:", error);
         res.status(500).json({ message: error.message });

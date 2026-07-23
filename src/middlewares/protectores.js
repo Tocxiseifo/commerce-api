@@ -1,4 +1,4 @@
-import {verify} from "jsonwebtoken"
+import jwt from "jsonwebtoken"
 import { userModel } from "../Models/userModel.js"
 
 export const routerProtector = async(req , res , next) =>{
@@ -16,7 +16,7 @@ export const routerProtector = async(req , res , next) =>{
         return res.status(401).json({msg:"your token is invalid"})
     }
     try {
-        const decoded = verify(token , process.env.JWT_SECRET)
+        const decoded = jwt.verify(token , process.env.JWT_SECRET)
         const user = await userModel.findById(decoded.id)
         if (!user) {
             return res.status(401).json({msg:"couldn't find user"})
