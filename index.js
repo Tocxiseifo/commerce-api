@@ -21,10 +21,8 @@ mongoose.connect(process.env.MONGODB_URL)
 app.use('/api/auth' , authRoutes)
 app.use('/api/product' , productRoutes)
 app.use('/api/cart' , cartRoutes)
-app.get("/", (req, res) => {
-    console.log("Root route hit");
-    res.send("Hello");
-});
+app.use('/api/order' , cartRoutes)
+
 //=================Server=======================
 const PORT = 5000;
 app.listen(PORT, () => {
