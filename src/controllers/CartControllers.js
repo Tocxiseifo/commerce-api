@@ -3,8 +3,8 @@ import { cartModel } from "../Models/CartModel.js"
 export const addToCart = async (req , res) => {
     try {
         const user = req.user._id
-        const {product , quantity} = req.body
-        if (!product || !quantity ) {
+        const {product , quantity , size} = req.body
+        if (!product || !size ) {
             return res.status(400).json({msg:"please complete the fields"})
         }
         let userCart = await cartModel.findOne({user}).populate('items.product')
@@ -25,7 +25,8 @@ export const addToCart = async (req , res) => {
         } else {
             userCart.items.push({
                 product,
-                quantity: Number(quantity) || 1
+                quantity: Number(quantity) || 1,
+                size
             });
         }
         await userCart.save();
@@ -75,7 +76,8 @@ export const editCart = async (req , res) => {
             return res.status(404).json({msg:"error in quantity"})
         }
         await userCart.save();
-        return res.status(200).json({msg:"user cart updated" , Cart:userCart})
+        const populateCart = await userCart.populate("items.product")
+        return res.status(200).json({msg:"user cart updated" , Cart:populateCart})
     } catch (error) {
         console.error("Error:", error);
         res.status(500).json({ message: error.message });

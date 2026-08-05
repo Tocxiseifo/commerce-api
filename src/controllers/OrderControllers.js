@@ -2,10 +2,13 @@ import { cartModel } from "../Models/CartModel.js"
 import { orderModel } from "../Models/OrderModel.js"
 
 export const createOrder = async (req , res) => {
+    console.log("🔥🔥🔥 CREATE ORDER REACHED 🔥🔥🔥");
+
     try {
         const {fullName , address , phone , email , city} = req.body 
         const userCart = await cartModel.findOne({user:req.user._id}).populate('items.product')
         let total = 0
+        console.log(req.body);
         if (!req.user._id) {
             return res.status(401).json({mgs:"unAuthorized"})
         }
@@ -19,9 +22,10 @@ export const createOrder = async (req , res) => {
             const price = item.product.price
             total += price * item.quantity
             return {
-                products:item.productId._id,
-                quantity:item.quantity,
-                priceAtPurchase:price,
+                productId: item.product._id,
+                quantity: item.quantity,
+                size: item.size,
+                priceAtPurchase: price,
             }
         })
         const order ={
@@ -36,11 +40,18 @@ export const createOrder = async (req , res) => {
                 city:city,
             }
         }
+        console.log("ORDER:", order);
+        console.log("BODY:", req.body);
+        console.log("USER:", req.user);
+        console.log("CART:", userCart);
         const NewOrder = await orderModel.create(order)
         await cartModel.findOneAndDelete({user:req.user._id})
         res.status(201).json({msg:"order made successfully" , order:NewOrder})
     } catch (error) {
         console.error("Order Error Detail:", error.message);
+        console.log(error);
+        console.log(error.message);
+        console.log(error.errors);
         res.status(500).json({ 
             msg: "Validation failed", 
             missingFields: Object.keys(error.errors || {}) 

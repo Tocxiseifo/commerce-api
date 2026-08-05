@@ -6,6 +6,7 @@ import 'dotenv/config';
 import {authRoutes} from './src/routes/authRoutes.js'
 import { productRoutes } from './src/routes/productRoutes.js';
 import { cartRoutes } from './src/routes/cartRoutes.js';
+import { orderRoutes } from './src/routes/orderRoutes.js';
 dotenv.config()
 const app = express()
 app.use(express.json())
@@ -21,7 +22,7 @@ mongoose.connect(process.env.MONGODB_URL)
 app.use('/api/auth' , authRoutes)
 app.use('/api/product' , productRoutes)
 app.use('/api/cart' , cartRoutes)
-app.use('/api/order' , cartRoutes)
+app.use('/api/order' , orderRoutes)
 
 //=================Server=======================
 const PORT = 5000;
