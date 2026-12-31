@@ -4,9 +4,13 @@ import jwt from 'jsonwebtoken'
 //=================Register========================
 export const register = async (req , res) =>{
     try {
-        const {name , email , password} = req.body
+        const {name , password} = req.body
+        const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : req.body.email
         if (!name || !email || !password) {
             return res.status(400).json({msg:"please complete the fields"})
+        }
+        if (password.length < 8) {
+            return res.status(400).json({ msg: "Password must be at least 8 characters" })
         }
         const userEmail = await userModel.findOne({email})
         if (userEmail) {
@@ -25,14 +29,15 @@ export const register = async (req , res) =>{
 //=================Login========================
 export const login = async(req , res) =>{
     try {
-        const {email , password} = req.body
+        const {password} = req.body
+        const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : req.body.email
+        if (!email || !password) {
+            return res.status(400).json({msg:"please complete the fields"})
+        }
         const findEmail = await userModel.findOne({email})
         if (!findEmail) {
             return res.status(401).json({msg:"invalid email or password"})
         }
-        if (!email || !password) {
-            return res.status(400).json({msg:"please complete the fields"})
-        }        
         const comparePassword =await compare(password , findEmail.password)
         if (comparePassword) {
             const accessToken = jwt.sign({id:findEmail._id , role:findEmail.role}, process.env.JWT_SECRET , {expiresIn:'7d'})
